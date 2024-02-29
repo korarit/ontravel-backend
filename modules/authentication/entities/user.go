@@ -59,3 +59,8 @@ type UserDataResposne struct {
 type UserEditResponse struct {
 	Success  	bool   `json:"success"`
 }
+
+type UserEditImageResponse struct{
+	Success  	bool   `json:"success"`
+	ProfileImg  string `json:"profile_img"`
+}

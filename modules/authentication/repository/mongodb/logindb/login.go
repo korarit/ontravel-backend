@@ -55,7 +55,7 @@ func FindUser(UsernameType string, Username string, Password string) (entities.L
 		return entities.LoginDBReturn{}, errors.New("invalid username or password")
 	}
 
-	return entities.LoginDBReturn{UserId: result.UserId.Hex(),Name: result.Name, LastName: result.LastName, ProfileImg: result.ProfileImg, LoginToken: result.LoginToken}, nil
+	return entities.LoginDBReturn{UserId: result.UserId.Hex(), PhoneNumber: result.PhoneNumber, Name: result.Name, LastName: result.LastName, ProfileImg: result.ProfileImg, LoginToken: result.LoginToken}, nil
 }
 
 func UpdateLoginTime(UsernameType string, Username string, TimeStamp string) (bool, error) {

@@ -62,7 +62,7 @@ func NormalUserLogin(UserData entities.LoginAPI, Context context.Context) (entit
 
 	//JWT Token
 	
-	tokenString, err := entities.EncodeJWT(UserData.Username, LoginToken)
+	tokenString, err := entities.EncodeJWT(UserDataDB.PhoneNumber, LoginToken)
 	if err != nil {
 		return entities.LoginAPIResponse{}, err
 	}

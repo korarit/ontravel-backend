@@ -3,6 +3,7 @@ package authentication
 import (
 	"log"
 	"strings"
+	"net/http"
 
 	"github.com/gofiber/fiber/v2"
 	//function ภายใต้ folder /function
@@ -55,12 +56,62 @@ func EditUserNormal(c *fiber.Ctx) error {
 		if err.Error() == "can't update user data" {
 			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
 		} else {
-			
+
 			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
 		}
 
 	}
 
 	//log.Println("Login session")
+	return c.Status(fiber.StatusOK).JSON(result)
+}
+
+func EditProfileImg(c *fiber.Ctx) error{
+	// body parser
+	token := c.Get("Authorization")
+	if token == "" {
+		return c.Status(fiber.StatusBadRequest).SendString("token is missing")
+	}
+
+	jwtToken := strings.TrimPrefix(token, "Bearer ")
+
+	user_id, err := token_data.CheckToken(jwtToken, c.Context())
+	if err != nil {
+		log.Println(err)
+		//return error
+		if err.Error() == "payload login is missing" {
+			return c.Status(fiber.StatusBadRequest).SendString(err.Error())
+		} else if err.Error() == "invalid jwt token" {
+			return c.Status(fiber.StatusBadRequest).SendString(err.Error())
+		} else if err.Error() == "invalid username or password" {
+			return c.Status(fiber.StatusUnauthorized).SendString(err.Error())
+		} else {
+			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+		}
+	}
+
+	profileImgFile, errProFile := c.FormFile("image")
+	switch errProFile {
+		case nil:
+			//do nothing
+		case http.ErrMissingFile:
+			profileImgFile = nil
+		default:
+			return c.Status(fiber.StatusBadRequest).SendString("cannot parse payload")
+	}
+
+	result, err := edit_user.EditUserImage(user_id, profileImgFile, c.Context())
+	if err != nil{
+		log.Println(err)
+		//return error
+		if err.Error() == "can't update user data" {
+			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+		} else {
+
+			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+		}
+
+	}
+	
 	return c.Status(fiber.StatusOK).JSON(result)
 }

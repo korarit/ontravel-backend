@@ -1,9 +1,9 @@
 package handler
 
 import (
-	"fmt"
-	"net/http"
+	"log"
 	"os"
+	"net/http"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/adaptor"
@@ -17,10 +17,20 @@ import (
 	_ "github.com/joho/godotenv/autoload"
 )
 
-func Handler() {
+func Handler(w http.ResponseWriter, r *http.Request) {
+	log.Println(r.RequestURI)
+	log.Println(r.URL.String())
+	r.RequestURI = r.URL.String()
+	Main().ServeHTTP(w, r)
+}
+
+func Main() http.HandlerFunc {
 	app := fiber.New()
 
-	app.Use(cors.New())
+	app.Use(cors.New(cors.Config{
+		AllowOrigins: os.Getenv("ALLOW_DOMAIN_CONNECT"),
+		AllowHeaders: "*",
+	}))
 	app.Get("/", func(c *fiber.Ctx) error {
 		return c.SendString("Hello, World!")
 	})
@@ -50,6 +60,10 @@ func Handler() {
 	//แก้ไขข้อมูล user
 	group_athentication.Put("/user", func(c *fiber.Ctx) error {
 		return authentication.EditUserNormal(c)
+	})
+	//แก้ไขข้อมูล user
+	group_athentication.Put("/user/edit_img", func(c *fiber.Ctx) error {
+		return authentication.EditProfileImg(c)
 	})
 	//ลบ user
 	group_athentication.Delete("/user", func(c *fiber.Ctx) error {
@@ -81,7 +95,8 @@ func Handler() {
 		return authentication.ForgetPassword_UserNormal(c)
 	})
 
+	// log.Println("server runing on port: " + os.Getenv("PORT"))
+	// http.ListenAndServe(":"+os.Getenv("PORT"), adaptor.FiberApp(app))
 
-	fmt.Println("server runing on port: " + os.Getenv("PORT"))
-	http.ListenAndServe(":"+os.Getenv("PORT"), adaptor.FiberApp(app))
+	return adaptor.FiberApp(app)
 }
