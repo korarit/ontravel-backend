@@ -27,10 +27,7 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 func Main() http.HandlerFunc {
 	app := fiber.New()
 
-	app.Use(cors.New(cors.Config{
-		AllowOrigins: os.Getenv("ALLOW_DOMAIN_CONNECT"),
-		AllowHeaders: "*",
-	}))
+	app.Use(cors.New())
 	app.Get("/", func(c *fiber.Ctx) error {
 		return c.SendString("Hello, World!")
 	})
