@@ -29,16 +29,21 @@ func CheckToken(JWTToken string, Context context.Context) (string, error) {
 	}
 	//check token is in list
 	var isTokenInList bool
+	var isTimestampInList bool
 	for _, token := range UserDataDB.LoginToken {
-		err_token := entities.CheckLoginToken(jwt_data.Login_token, UserDataDB.UserId, token)
-		if err_token == true {
-			isTokenInList = true
+		if float64(token.Timestamp) == jwt_data.Timestamp {
+			err_token := entities.CheckLoginToken(jwt_data.Login_token, UserDataDB.UserId, token.Token)
+			if err_token == true {
+				isTokenInList = true
+			}
+			isTimestampInList = true
 			break
 		}
 	}
 
 
-	if isTokenInList {
+
+	if isTokenInList && isTimestampInList {
 		return UserDataDB.UserId, nil
 	} else {
 		return "", errors.New("invalid username or password")

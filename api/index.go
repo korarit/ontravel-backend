@@ -2,7 +2,7 @@ package handler
 
 import (
 	"log"
-	"os"
+	//"os"
 	"net/http"
 
 	"github.com/gofiber/fiber/v2"

@@ -9,17 +9,19 @@ import (
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 	"go.mongodb.org/mongo-driver/bson/primitive"
+
+	"backend/modules/authentication/entities"
 )
 
 
 type TokenUserSession struct {
 	Id primitive.ObjectID `bson:"_id"`
-	LoginToken []string `bson:"login_token"`
+	LoginToken []entities.LoginToken `bson:"login_token"`
 }
 
 type ReturnData struct {
 	UserId string
-	LoginToken []string
+	LoginToken []entities.LoginToken
 }
 
 

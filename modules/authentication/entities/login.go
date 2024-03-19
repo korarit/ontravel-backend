@@ -15,6 +15,11 @@ type LoginAPI struct {
 	Password string `json:"password"`
 }
 
+type LoginToken struct {
+	Token string `json:"token"`
+	Timestamp  int64  `json:"timestamp"`
+}
+
 type LoginDB struct {
 	UserId      primitive.ObjectID `bson:"_id"` //user id
 	Name        string             `bson:"name"`
@@ -22,7 +27,7 @@ type LoginDB struct {
 	Password    string             `bson:"password"`
 	ProfileImg  string             `bson:"profile_img"` //Profile image from cloudinary (PUBLIC_ID)
 	PhoneNumber string             `bson:"phone_number"`
-	LoginToken  []string           `bson:"login_token"` //JWT Token List
+	LoginToken  []LoginToken           `bson:"login_token"` //JWT Token List
 }
 
 type LoginDBReturn struct {
@@ -31,7 +36,7 @@ type LoginDBReturn struct {
 	LastName    string
 	ProfileImg  string //Profile image from cloudinary (PUBLIC_ID)
 	PhoneNumber string
-	LoginToken  []string //JWT Token List
+	LoginToken  []LoginToken //JWT Token List
 }
 
 type LoginAPIResponse struct {

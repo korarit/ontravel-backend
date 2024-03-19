@@ -92,7 +92,7 @@ func UpdateLoginTime(UsernameType string, Username string, TimeStamp string) (bo
 }
 
 
-func AddLoginToken(UsernameType string, Username string, LoginTokenList []string , Token string) (bool, error) {
+func AddLoginToken(UsernameType string, Username string, LoginTokenList []entities.LoginToken , Token string, timestamp int64) (bool, error) {
 	// Use the SetServerAPIOptions() method to set the version of the Stable API on the client
 	serverAPI := options.ServerAPI(options.ServerAPIVersion1)
 	opts := options.Client().ApplyURI(os.Getenv("MONGODB_URI")).SetServerAPIOptions(serverAPI)
@@ -110,7 +110,7 @@ func AddLoginToken(UsernameType string, Username string, LoginTokenList []string
 	}()
 
 	//add new token to list
-	NewLoginTokenList := append(LoginTokenList, Token)
+	NewLoginTokenList := append(LoginTokenList, entities.LoginToken{Token: Token, Timestamp: timestamp})
 	coll := client.Database(os.Getenv("MONGODB_DB_NAME")).Collection("users")
 
 	var errs error

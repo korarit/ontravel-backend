@@ -10,8 +10,9 @@ import (
 )
 
 type JWTLoginData struct {
-	Phone       string `json:"username"`
-	Login_token string `json:"login_token"`
+	Phone       string 	`json:"username"`
+	Login_token string 	`json:"login_token"`
+	Timestamp	float64 	`json:"timestamp"`
 }
 
 type SessionData struct {
@@ -19,7 +20,7 @@ type SessionData struct {
 	Login_token []string `bson:"login_token"`
 }
 
-func EncodeJWT(PhoneNumber string, LoginToken string) (string, error) {
+func EncodeJWT(PhoneNumber string, LoginToken string, timestamp int64) (string, error) {
 	//timestamp
 	loc, err := time.LoadLocation("Asia/Bangkok")
 	if err != nil {
@@ -29,6 +30,7 @@ func EncodeJWT(PhoneNumber string, LoginToken string) (string, error) {
 	clamis := jwt.MapClaims{
 		"phone":       PhoneNumber,
 		"login_token": LoginToken,
+		"timestamp":        timestamp,
 		"exp":         time.Now().In(loc).UnixNano(),
 	}
 
@@ -52,5 +54,5 @@ func DecodeJWT(token string) (JWTLoginData, error) {
 	if err != nil {
 		return JWTLoginData{}, err
 	}
-	return JWTLoginData{Phone: claims["phone"].(string), Login_token: claims["login_token"].(string)}, nil
+	return JWTLoginData{Phone: claims["phone"].(string), Login_token: claims["login_token"].(string), Timestamp: claims["timestamp"].(float64)}, nil
 }
