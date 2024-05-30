@@ -5,14 +5,33 @@ import (
 
 )
 
+type InsertPlaceDB struct {
+	PlaceName				string
+	PlaceType				[]string
+
+	PlacePoint				int64
+	PlaceReviewCount		int64
+	PlaceViewCount			int64
+
+	PlaceDescription		string
+	PlaceImg				[]string
+	PlaceLocation			LocationPlace
+	PlaceContact			[]ContactsPlace
+
+}
+
 type PlaceDB struct {
 	Id						primitive.ObjectID		`bson:"_id,omitempty"`
+	PlaceId					int64					`bson:"place_id,omitempty"`
+	OnwerId					string					`bson:"owner_id,omitempty"`
 	PlaceName				string 					`bson:"name,omitempty"`
 	PlaceType				[]string 				`bson:"type,omitempty"`
 
-	PlacePoint				int						`bson:"point,omitempty"`
-	PlaceReviewCount		int						`bson:"review_count,omitempty"`
-	PlaceViewCount			int						`bson:"view_count,omitempty"`
+	SearchNLP				float64					`bson:"ScoreNLP,omitempty"`
+
+	PlacePoint				int64					`bson:"point"`
+	PlaceReviewCount		int64					`bson:"review_count"`
+	PlaceViewCount			int64					`bson:"view_count"`
 
 	PlaceDescription		string					`bson:"description,omitempty"`
 	PlaceImg				[]string				`bson:"img,omitempty"`

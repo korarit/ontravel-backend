@@ -19,7 +19,7 @@ func Created(c *fiber.Ctx) error {
 	// body parser
 	token := c.Get("Authorization")
 	if token == "" {
-		return c.Status(fiber.StatusBadRequest).SendString("token is missing")
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": "token is missing"})
 	}
 
 	jwtToken := strings.TrimPrefix(token, "Bearer ")
@@ -28,13 +28,13 @@ func Created(c *fiber.Ctx) error {
 		log.Println(err)
 		//return error
 		if err.Error() == "payload login is missing" {
-			return c.Status(fiber.StatusBadRequest).SendString(err.Error())
+			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else if err.Error() == "invalid jwt token" {
-			return c.Status(fiber.StatusBadRequest).SendString(err.Error())
-		} else if err.Error() == "invalid username or password" {
-			return c.Status(fiber.StatusUnauthorized).SendString(err.Error())
+			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": err.Error()})
+		} else if err.Error() == "login data is not valid" {
+			return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else {
-			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 		}
 	}
 
@@ -46,7 +46,7 @@ func Created(c *fiber.Ctx) error {
 	// เช็ค payload ว่ามีข้อมูลครบหรือไม่ ที่บังคับ
 	if form.Value["place_data"] == nil || form.File["image_files"] == nil {
 		//return error
-		return c.Status(fiber.StatusBadRequest).SendString("payload is missing data not complete")
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": "payload is missing data not complete"})
 	}
 
 	placeInput := form.Value["place_data"][0]
@@ -56,7 +56,7 @@ func Created(c *fiber.Ctx) error {
 	//place data
 	err_json := json.Unmarshal([]byte(placeInput), &placeData)
 	if err_json != nil {
-		return c.Status(fiber.StatusBadRequest).SendString(err.Error())
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": err_json.Error()})
 	}
 
 	result, err := created.CreatedPlace(user_id, placeData, form.File["image_files"], c.Context())
@@ -64,11 +64,11 @@ func Created(c *fiber.Ctx) error {
 		log.Println(err)
 		//return error
 		if err.Error() == "can't create place" {
-			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": "can't create place"})
 		} else {
-			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 		}
 	}
 
-	return c.Status(fiber.StatusOK).JSON(result)
+	return c.Status(fiber.StatusOK).JSON(fiber.Map{"success": true,"message": result})
 }

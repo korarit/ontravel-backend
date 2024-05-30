@@ -11,14 +11,14 @@ type LocationPlace struct {
 }
 
 type ContactsPlace struct {
-	ContactType 	string 	`json:"contact_type"`
-	ContactValue 	string 	`json:"contact_value"`
+	ContactType 	string 	`json:"type"`
+	ContactData 	string 	`json:"data"`
 }
 
 type PlaceData struct {
-	Nmae		string 	`json:"name"` //Key
-	Description 	string 	`json:"description"` //New value
-	TypePlace 	[]string 	`json:"type_place"` //New value 
-	Contacts 	[]ContactsPlace 	`json:"contacts"` //New value 
-	Location 	LocationPlace 	`json:"location"` //New value 
+	Name				string 				`json:"name"` //Key
+	Description 		string 				`json:"description"` //New value
+	TypePlace 			[]string 			`json:"type_place"` //New value 
+	Contacts 			[]ContactsPlace 	`json:"contacts"` //New value 
+	Location 			LocationPlace 		`json:"location"` //New value 
 }
