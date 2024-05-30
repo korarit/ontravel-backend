@@ -19,7 +19,7 @@ func RegisterUserNormal(c *fiber.Ctx) error {
 		c.FormValue("password") == "" || c.FormValue("otp") == "" ||
 		c.FormValue("otp_code") == "" {
 		//return error
-		return c.Status(fiber.StatusBadRequest).SendString("payload is missing data not complete")
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": "payload is missing data not complete"})
 	}
 
 	//get interest
@@ -60,21 +60,21 @@ func RegisterUserNormal(c *fiber.Ctx) error {
 	if err != nil {
 		//return error
 		if err.Error() == "payload is missing" {
-			return c.Status(fiber.StatusBadRequest).SendString(err.Error())
+			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else if err.Error() == "otp is missing" {
-			return c.Status(fiber.StatusBadRequest).SendString(err.Error())
+			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else if err.Error() == "encrypt password failed" {
-			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else if err.Error() == "insert to db failed" {
-			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else if err.Error() == "upload file failed" {
-			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else if err.Error() == "get file url failed" {
-			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else if err.Error() == "generate login token failed" {
-			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else if err.Error() == "create time failed" {
-			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 		}
 
 	}

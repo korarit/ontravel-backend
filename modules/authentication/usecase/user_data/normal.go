@@ -14,7 +14,7 @@ func GetUserData(Id string, Context context.Context) (entities.UserDataResposne,
 	//check user in database
 	UserDataDB, err := userdb.FindUserData(Id)
 	if err != nil {
-		return entities.UserDataResposne{}, errors.New("invalid username or password")
+		return entities.UserDataResposne{}, errors.New("login data is not valid")
 	}
 
 	//check auth status

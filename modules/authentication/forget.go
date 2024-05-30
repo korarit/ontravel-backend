@@ -14,7 +14,7 @@ import (
 func HaveUser(c *fiber.Ctx) error {
 	var payload entities.HaveUserRequest
 	if err := c.BodyParser(&payload); err != nil {
-		return c.Status(fiber.StatusBadRequest).SendString("payload is missing")
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": "payload is missing"})
 	}
 
 	result, err := forget.CheckHaveUser(payload, c.Context())
@@ -23,9 +23,9 @@ func HaveUser(c *fiber.Ctx) error {
 		log.Println(err)
 		//return error
 		if err.Error() == "not found user" {
-			return c.Status(fiber.StatusUnauthorized).SendString(err.Error())
+			return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else {
-			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 		}
 
 	}
@@ -36,7 +36,7 @@ func HaveUser(c *fiber.Ctx) error {
 func ForgetPassword_GetOTP(c *fiber.Ctx) error {
 	var payload entities.HaveUserRequest
 	if err := c.BodyParser(&payload); err != nil {
-		return c.Status(fiber.StatusBadRequest).SendString("payload is missing")
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": "payload is missing"})
 	}
 
 	result, err := forget.CheckHaveUser(payload, c.Context())
@@ -44,14 +44,14 @@ func ForgetPassword_GetOTP(c *fiber.Ctx) error {
 		log.Println(err)
 		//return error
 		if err.Error() == "not found user" {
-			return c.Status(fiber.StatusUnauthorized).SendString(err.Error())
+			return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else {
-			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 		}
 
 	}
 	if !result.Success  {
-		return c.Status(fiber.StatusUnauthorized).SendString("not found user")
+		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{"success": false, "message": "not found user"})
 	}
 
 	var OTPType string
@@ -65,7 +65,7 @@ func ForgetPassword_GetOTP(c *fiber.Ctx) error {
 	otp_data,err := security.SendOTPByServer(OTPType, payload.Username, "forget", c.IP())
 	if err != nil {
 		log.Println(err)
-		return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 	}
 
 	return c.Status(fiber.StatusOK).JSON(otp_data)
@@ -78,16 +78,16 @@ func ForgetPassword_UserNormal(c *fiber.Ctx) error {
 	var payload entities.ForgetAPI
 	if err := c.BodyParser(&payload); err != nil {
 		log.Println(err)
-		return c.Status(fiber.StatusBadRequest).SendString("payload is missing")
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": "payload is missing"})
 	}
 
 	//verify OTP
 	check_otp, err := security.OTPVerify(payload.OTPCode, payload.OTP, payload.Username, "forget")
 	if err != nil {
-		return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+		return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 	}
 	if !check_otp {
-		return c.Status(fiber.StatusBadRequest).SendString("OTP is invalid")
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": "OTP is invalid"})
 	}
 	
 
@@ -96,13 +96,13 @@ func ForgetPassword_UserNormal(c *fiber.Ctx) error {
 		log.Println(err)
 		//return error
 		if err.Error() == "not found user" {
-			return c.Status(fiber.StatusUnauthorized).SendString(err.Error())
+			return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else if err.Error() == "update password failed" {
 			log.Println(err)
-			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else {
 			log.Println(err)
-			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 		}
 
 	}

@@ -25,7 +25,7 @@ func CheckToken(JWTToken string, Context context.Context) (string, error) {
 	//check user in database
 	UserDataDB, err := tokendb.FindUserId(jwt_data.Phone)
 	if err != nil {
-		return "", errors.New("invalid username or password")
+		return "", errors.New("login data is not valid")
 	}
 	//check token is in list
 	var isTokenInList bool
@@ -46,6 +46,6 @@ func CheckToken(JWTToken string, Context context.Context) (string, error) {
 	if isTokenInList && isTimestampInList {
 		return UserDataDB.UserId, nil
 	} else {
-		return "", errors.New("invalid username or password")
+		return "", errors.New("login data is not valid")
 	}
 }

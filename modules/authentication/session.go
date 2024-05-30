@@ -25,13 +25,13 @@ func SessionUserNormal(c *fiber.Ctx) error {
 		log.Println(err)
 		//return error
 		if err.Error() == "payload is missing" {
-			return c.Status(fiber.StatusBadRequest).SendString(err.Error())
+			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else if err.Error() == "invalid jwt token" {
-			return c.Status(fiber.StatusBadRequest).SendString(err.Error())
-		} else if err.Error() == "invalid username or password" {
-			return c.Status(fiber.StatusUnauthorized).SendString(err.Error())
+			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": err.Error()})
+		} else if err.Error() == "login data is not valid" {
+			return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else {
-			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 		}
 	}
 
@@ -39,10 +39,10 @@ func SessionUserNormal(c *fiber.Ctx) error {
 	if err != nil {
 		log.Println(err)
 		//return error
-		if err.Error() == "invalid username or password" {
-			return c.Status(fiber.StatusUnauthorized).SendString(err.Error())
+		if err.Error() == "invalid login data" {
+			return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{"success": false, "message": err.Error()})
 		} else {
-			return c.Status(fiber.StatusInternalServerError).SendString(err.Error())
+			return c.Status(fiber.StatusInternalServerError).JSON(fiber.Map{"success": false, "message": err.Error()})
 		}
 
 	}

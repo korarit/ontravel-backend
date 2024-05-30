@@ -15,7 +15,7 @@ func NormalUserLogout(Login_token string, Id string, Context context.Context) (e
 	//check user in database
 	UserDataDB, err := logoutdb.FindUserLoginList(Id)
 	if err != nil {
-		return entities.LogoutAPI{}, errors.New("invalid username or password")
+		return entities.LogoutAPI{}, errors.New("login data is not valid")
 	}
 
 
@@ -23,7 +23,7 @@ func NormalUserLogout(Login_token string, Id string, Context context.Context) (e
 	var result_list []string
 	for _, token := range UserDataDB.LoginToken {
 		err_token := entities.CheckLoginToken(Login_token, Id, token)
-		if err_token != true {
+		if !err_token {
 			result_list = append(result_list, token)
 		}
 	}

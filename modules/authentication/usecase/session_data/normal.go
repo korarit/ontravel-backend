@@ -14,7 +14,7 @@ func NormalUserSession(JWTToken string,Id string, Context context.Context) (enti
 	//check user in database
 	UserDataDB, err := sessiondb.FindUserSession(Id)
 	if err != nil {
-		return entities.LoginAPIResponse{}, errors.New("invalid username or password")
+		return entities.LoginAPIResponse{}, errors.New("invalid login data")
 	}
 
 	return entities.LoginAPIResponse{Success: true, Message: "Login Sucuess", Name: UserDataDB.Name, LastName: UserDataDB.LastName, ProfileImg: UserDataDB.ProfileImg, JWTLoginToken: JWTToken}, nil
