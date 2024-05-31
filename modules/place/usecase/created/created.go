@@ -44,6 +44,7 @@ func CreatedPlace(userId string, place_data entities.PlaceData, image_list []*mu
 
 	//insert data to db
 	place_db := entities.InsertPlaceDB{
+		OnwerId: userId,
 		PlaceName: place_data.Name,
 		PlaceType: place_data.TypePlace,
 		PlacePoint: 0,

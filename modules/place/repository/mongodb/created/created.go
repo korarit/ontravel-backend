@@ -37,6 +37,7 @@ func InsertToDB(DataInsert entities.InsertPlaceDB) (bool, error) {
 	// insertData if confirm a successful connection
 	coll := client.Database(os.Getenv("MONGODB_DB_NAME")).Collection("places");
 	newInsert := entities.PlaceDB{
+		OnwerId : DataInsert.OnwerId,
 		PlaceName : DataInsert.PlaceName,
 		PlaceType : DataInsert.PlaceType,
 		PlacePoint : DataInsert.PlacePoint,
