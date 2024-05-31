@@ -6,6 +6,7 @@ import (
 )
 
 type InsertPlaceDB struct {
+	OnwerId					string
 	PlaceName				string
 	PlaceType				[]string
 
@@ -27,7 +28,7 @@ type PlaceDB struct {
 	PlaceName				string 					`bson:"name,omitempty"`
 	PlaceType				[]string 				`bson:"type,omitempty"`
 
-	SearchNLP				float64					`bson:"ScoreNLP,omitempty"`
+	SeacrhScoreNLP			float64					`bson:"SeacrhScoreNLP,omitempty"`
 
 	PlacePoint				int64					`bson:"point"`
 	PlaceReviewCount		int64					`bson:"review_count"`
