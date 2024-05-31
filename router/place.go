@@ -8,10 +8,17 @@ import (
 
 // Router is a function that return fiber app
 func RouterPlace(router fiber.Router) {
-	router.Get("/search", place.Search)
-	router.Get("/recommend", place.Recommend)
-	// router.Get("/:id", place.GetById)
 
+	// search place by keyword (GET /search?keyword=)
+	router.Get("/search", place.Search)
+
+	// recommend place (GET /recommend?limit=)
+	router.Get("/recommend", place.Recommend)
+
+	// get place by id (GET /:id)
+	router.Get("/:id", place.GetPlaceById)
+
+	// create place (POST /)
 	router.Post("/", place.Created)
 	
 	
