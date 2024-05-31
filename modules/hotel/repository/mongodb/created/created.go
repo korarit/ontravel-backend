@@ -45,10 +45,10 @@ func InsertToDB(DataInsert entities.InsertHotelDB) (bool, error) {
 		HotelReviewCount : DataInsert.HotelReviewCount,
 		HotelViewCount : DataInsert.HotelViewCount,
 
-		HotelDescription : DataInsert.HotelDescription,
-		HotelImg : DataInsert.HotelImg,
-		HotelLocation : DataInsert.HotelLocation,
-		HotelContact : DataInsert.HotelContact,
+		Description : DataInsert.Description,
+		Img : DataInsert.Img,
+		Location : DataInsert.Location,
+		Contact : DataInsert.Contact,
 
 		HotelRoom : DataInsert.HotelRoom,
 		HotelService : DataInsert.HotelService,

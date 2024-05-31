@@ -14,10 +14,10 @@ type InsertHotelDB struct {
 	HotelReviewCount		int64
 	HotelViewCount			int64
 
-	HotelDescription		string
-	HotelImg				[]string
-	HotelLocation			LocationHotel
-	HotelContact			[]ContactsHotel
+	Description		string
+	Img				[]string
+	Location			LocationHotel
+	Contact			[]ContactsHotel
 
 	HotelService			[]string
 	HotelFacilities			[]string
@@ -47,10 +47,10 @@ type HotelDB struct {
 	HotelReviewCount		int64					`bson:"review_count"`
 	HotelViewCount			int64					`bson:"view_count"`
 
-	HotelDescription		string					`bson:"description,omitempty"`
-	HotelImg				[]string				`bson:"img,omitempty"`
-	HotelLocation			LocationHotel			`bson:"location,omitempty"`
-	HotelContact			[]ContactsHotel			`bson:"contact,omitempty"`
+	Description				string					`bson:"description,omitempty"`
+	Img						[]string				`bson:"img,omitempty"`
+	Location				LocationHotel			`bson:"location,omitempty"`
+	Contact					[]ContactsHotel			`bson:"contact,omitempty"`
 
 	HotelService			[]string				`bson:"service,omitempty"`
 	HotelFacilities			[]string				`bson:"facilities,omitempty"`

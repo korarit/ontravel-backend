@@ -59,7 +59,7 @@ func Created(c *fiber.Ctx) error {
 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": err_json.Error()})
 	}
 
-	result, err := created.CreatedHotel(user_id, placeData, form.File["image_files"], c.Context())
+	result, err := created.CreatedHotel(user_id, placeData, form.File, c.Context())
 	if err != nil {
 		log.Println(err)
 		//return error
