@@ -55,7 +55,7 @@ func CreatedHotel(userId string, hotel_data entities.HotelData, image_list map[s
 			//check image type
 			image_type := image_room.Header.Get("Content-Type")
 			if strings.HasPrefix(image_type, "image/") {
-				cloudinary_data, err := cloudinary.UploadFile(context, image_room, "hotels")
+				cloudinary_data, err := cloudinary.UploadFile(context, image_room, "hotels_room")
 				if err == nil {
 					list_image_room_public = append(list_image_room_public, cloudinary_data)
 				}
