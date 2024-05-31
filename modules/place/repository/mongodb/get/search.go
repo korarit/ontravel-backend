@@ -26,17 +26,20 @@ func SearchPlace(search string) ([]entities.PlaceDB, error) {
 		return []entities.PlaceDB{}, errors.New("connect to mongodb failed")
 	}
 
+	// set keyword for search to optimize search result with wildcard before and after keyword
+	optimize_keyword := "*" + search + "*"
+
 	pipeline := mongo.Pipeline{
 		{{Key: "$search", Value: bson.D{
 			{Key: "index", Value: "name_search"},
 			{Key: "text", Value: bson.D{
 				{Key: "path", Value: "name"},
-				{Key: "query", Value: "*"+search+"*"},
+				{Key: "query", Value: optimize_keyword},
 			}},
 			{Key: "scoreDetails", Value: true},
 		}}},
 		{{Key: "$project", Value: bson.D{
-			{Key: "ScoreNLP", Value: bson.D{ {Key: "$meta", Value: "searchScore"} }},
+			{Key: "SeacrhScoreNLP", Value: bson.D{ {Key: "$meta", Value: "searchScore"} }},
 			{Key: "name", Value: 1},
 			{Key: "type", Value: 1},
 			{Key: "point", Value: 1},
@@ -47,6 +50,9 @@ func SearchPlace(search string) ([]entities.PlaceDB, error) {
 			{Key: "location", Value: 1},
 			{Key: "contact", Value: 1},
 			{Key: "place_id", Value: 1},
+		}}},
+		{{Key: "$sort", Value: bson.D{
+			{Key: "SeacrhScoreNLP", Value: -1},
 		}}},
 	}
 
