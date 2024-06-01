@@ -1,4 +1,4 @@
-package place
+package hotel
 
 import (
 	"github.com/gofiber/fiber/v2"

@@ -8,7 +8,7 @@ import (
 type InsertHotelDB struct {
 	OnwerId					string
 	HotelName				string
-	HotelType				[]string
+	HotelType				string
 
 	HotelPoint				int64
 	HotelReviewCount		int64
@@ -41,7 +41,7 @@ type HotelDB struct {
 	HotelId					int64					`bson:"hotel_id,omitempty"`
 	OnwerId					string					`bson:"owner_id"`
 	HotelName				string 					`bson:"name,omitempty"`
-	HotelType				[]string 				`bson:"type,omitempty"`
+	HotelType				string 				`bson:"type,omitempty"`
 
 	HotelPoint				int64					`bson:"point"`
 	HotelReviewCount		int64					`bson:"review_count"`

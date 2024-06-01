@@ -1,4 +1,4 @@
-package place
+package hotel
 
 import (
 	"strconv"
@@ -8,7 +8,7 @@ import (
 	"backend/modules/hotel/usecase/get"
 )
 
-func GetPlaceById(c *fiber.Ctx) error {
+func GetHotelById(c *fiber.Ctx) error {
 
 	id := c.Params("id")
 	if id == "" {

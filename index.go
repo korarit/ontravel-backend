@@ -42,13 +42,17 @@ func main() {
 		return security.OTPSender(c)
 	})
 
-	////////////////////////// Authentication  //////////////////////////
+	////////////////////////// Authentication //////////////////////////
 	group_athentication := app.Group("/authentication")
 	router.RouterAuthentication(group_athentication)
 
-	////////////////////////// Places  //////////////////////////
+	////////////////////////// Places //////////////////////////
 	group_place := app.Group("/place")
 	router.RouterPlace(group_place)
+
+	////////////////////////// Hotel //////////////////////////
+	group_hotel := app.Group("/hotel")
+	router.RouterHotel(group_hotel)
 
 	log.Println("server runing on port: " + os.Getenv("PORT"))
 	http.ListenAndServe(":"+os.Getenv("PORT"), adaptor.FiberApp(app))

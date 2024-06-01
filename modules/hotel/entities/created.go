@@ -16,18 +16,18 @@ type ContactsHotel struct {
 }
 
 type RoomData struct {
-	RoomId					int64
-	RoomName				string
-	Scenery					string
-	Price					float64
-	BedType					string
-	Size					string
+	RoomId					int64			`json:"id"` //Key
+	RoomName				string 			`json:"room_name"` //New value
+	Scenery					string 			`json:"scenery"` //New value
+	Price					float64 		`json:"price"` //New value
+	BedType					string 			`json:"bed_type"` //New value
+	Size					string 			`json:"size"` //New value
 }
 
 type HotelData struct {
 	Name				string 				`json:"name"` //Key
 	Description 		string 				`json:"description"` //New value
-	TypeHotel 			[]string 			`json:"type_hotel"` //New value 
+	TypeHotel 			string 			`json:"type_hotel"` //New value 
 	Contacts 			[]ContactsHotel 	`json:"contacts"` //New value 
 	Location 			LocationHotel 		`json:"location"` //New value 
 

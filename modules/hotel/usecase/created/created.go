@@ -16,7 +16,7 @@ import (
 func CreatedHotel(userId string, hotel_data entities.HotelData, image_list map[string][]*multipart.FileHeader, context context.Context) (string, error) {
 
 	//check payload
-	if hotel_data.Name == "" || hotel_data.TypeHotel == nil || hotel_data.Location.Amphoe == "" || hotel_data.Location.Province == "" || 
+	if hotel_data.Name == "" || hotel_data.TypeHotel == "" || hotel_data.Location.Amphoe == "" || hotel_data.Location.Province == "" || 
 	hotel_data.Location.District == "" || hotel_data.Location.Zipcode == "" || hotel_data.Location.Latitude == 0 || 
 	hotel_data.Location.Longitude == 0 || hotel_data.Contacts == nil || len(hotel_data.Rooms) == 0 {
 		return "", errors.New("payload is missing")
@@ -48,7 +48,7 @@ func CreatedHotel(userId string, hotel_data entities.HotelData, image_list map[s
 
 	//for loop rooms to upload image
 	for _, room := range hotel_data.Rooms {
-		RoomId := "image_room" + strconv.FormatInt(room.RoomId, 10)
+		RoomId := "image_room_" + strconv.FormatInt(room.RoomId, 10)
 
 		var list_image_room_public []string
 		for _, image_room := range image_list[RoomId] {

@@ -1,4 +1,4 @@
-package place
+package hotel
 
 import (
 	"log"
@@ -44,22 +44,22 @@ func Created(c *fiber.Ctx) error {
 	}
 
 	// เช็ค payload ว่ามีข้อมูลครบหรือไม่ ที่บังคับ
-	if form.Value["place_data"] == nil || form.File["image_files"] == nil {
+	if form.Value["hotel_data"] == nil || form.File["image_files"] == nil {
 		//return error
 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": "payload is missing data not complete"})
 	}
 
-	placeInput := form.Value["place_data"][0]
+	hotelInput := form.Value["hotel_data"][0]
 
-	var placeData entities.HotelData
+	var hotelData entities.HotelData
 
 	//place data
-	err_json := json.Unmarshal([]byte(placeInput), &placeData)
+	err_json := json.Unmarshal([]byte(hotelInput), &hotelData)
 	if err_json != nil {
 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{"success": false, "message": err_json.Error()})
 	}
 
-	result, err := created.CreatedHotel(user_id, placeData, form.File, c.Context())
+	result, err := created.CreatedHotel(user_id, hotelData, form.File, c.Context())
 	if err != nil {
 		log.Println(err)
 		//return error
