@@ -31,7 +31,7 @@ func SearchPlace(search string) ([]entities.HotelDB, error) {
 
 	pipeline := mongo.Pipeline{
 		{{Key: "$search", Value: bson.D{
-			{Key: "index", Value: "name_search"},
+			{Key: "index", Value: "search_hotels"},
 			{Key: "text", Value: bson.D{
 				{Key: "path", Value: "name"},
 				{Key: "query", Value: optimize_keyword},
